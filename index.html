@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Isaac Rezende</title>
+    <!-- Fonte Google: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Fundo animado de partículas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navegação Superior -->
+    <header id="header">
+        <nav class="navbar">
+            <a href="#home" class="logo">Portfólio<span class="dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre Mim</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#trajetoria">Trajetória</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" aria-label="Alternar Tema">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <div class="menu-toggle" id="mobile-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="home" class="hero section">
+            <div class="hero-content fade-in">
+                <p class="greeting">Olá, me chamo</p>
+                <h1 class="name">Isaac Rezende</h1>
+                <h2 class="role"><span id="typewriter"></span><span class="cursor">|</span></h2>
+                <p class="description">
+                    Vivo de tecnologia e inovação, transformando ideias em soluções digitais impactantes. 
+                    Seja bem-vindo ao meu espaço!
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
+                    <a href="#sobre" class="btn btn-secondary">Sobre Mim</a>
+                    <a href="#contato" class="btn btn-outline">Entrar em Contato</a>
+                </div>
+            </div>
+            <div class="hero-image fade-in delay-1">
+                <div class="blob-wrapper">
+                    <!-- Avatar em 3D de Desenvolvedor -->
+                    <img src="assets/avatar.png" alt="Avatar Isaac" class="hero-avatar">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Sobre Mim -->
+        <section id="sobre" class="about section">
+            <h2 class="section-title fade-in">Sobre Mim</h2>
+            <div class="about-container">
+                <div class="about-image fade-in slide-right">
+                    <div class="img-frame">
+                        <img src="assets/profile_no_bg.png" alt="Isaac Rezende">
+                    </div>
+                </div>
+                <div class="about-text fade-in slide-left">
+                    <!-- Bio preenchida dinamicamente via JS (Requisito 2) -->
+                    <p id="js-bio">
+                        Carregando biografia...
+                    </p>
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <i class="fa-solid fa-user"></i>
+                            <div>
+                                <span>Idade</span>
+                                <!-- Idade calculada dinamicamente via JS com cálculo de subtração (Requisito 3) -->
+                                <strong id="js-idade">Carregando...</strong>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span>Localização</span>
+                                <strong id="js-localizacao">Carregando...</strong>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <i class="fa-solid fa-code"></i>
+                            <div>
+                                <span>Área</span>
+                                <strong id="js-area">Carregando...</strong>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <div>
+                                <span>Curso</span>
+                                <strong id="js-curso">Carregando...</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Caixa de Frase Inspiradora (Chamada de API Externa com Fetch - Requisito 9) -->
+                    <div class="quote-box">
+                        <i class="fa-solid fa-quote-left quote-icon"></i>
+                        <p id="js-quote-text">Carregando conselho motivacional do dia...</p>
+                        <span id="js-quote-author">— API Slip Advice (Externa)</span>
+                    </div>
+
+                    <a href="#" class="btn btn-primary mt-4"><i class="fa-solid fa-download"></i> Baixar Currículo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Interativa Extra: Contadores Animados -->
+        <section id="estatisticas" class="stats section">
+            <div class="stats-container fade-in">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="15">0</h3>
+                    <p>Projetos Concluídos</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="10">0</h3>
+                    <p>Tecnologias Aprendidas</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="500">0</h3>
+                    <p>Horas de Código</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Habilidades -->
+        <section id="habilidades" class="skills section">
+            <h2 class="section-title fade-in">Minhas Habilidades</h2>
+            <!-- Este container será preenchido dinamicamente via JS usando um Array de Objetos e Laço de Repetição (Requisitos 5 e 6) -->
+            <div class="skills-container fade-in" id="js-skills-container">
+                <!-- Preenchido dinamicamente via JavaScript -->
+            </div>
+        </section>
+
+        <!-- 4. Projetos -->
+        <section id="projetos" class="projects section">
+            <h2 class="section-title fade-in">Meus Projetos</h2>
+            
+            <!-- Filtro de categorias -->
+            <div class="project-filters fade-in">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="app">Apps</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Projeto 1 -->
+                <div class="project-card fade-in" data-category="web">
+                    <div class="project-img">
+                        <img src="assets/lyrics.png" alt="lyrics.png">
+                        <div class="project-overlay">
+                            <button class="btn btn-sm btn-primary view-project" data-id="1">Ver Detalhes</button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Projeto Lyrics</h3>
+                        <p>Plataforma para buscar e visualizar letras de músicas.</p>
+                        <div class="project-techs">
+                            <span>HTML</span><span>CSS</span><span>JS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/isaacztw/Project-Lyrics" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> Código</a>
+                            <a href="#" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div class="project-card fade-in" data-category="web">
+                    <div class="project-img">
+                        <img src="assets/validacao.png" alt="validacao.png">
+                        <div class="project-overlay">
+                            <button class="btn btn-sm btn-primary view-project" data-id="2">Ver Detalhes</button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Validação de Cadastro</h3>
+                        <p>Projeto de validação de cadastro com formulario.</p>
+                        <div class="project-techs">
+                            <span>HTML</span><span>CSS</span><span>JS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/isaacztw/validation-project" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> Código</a>
+                            <a href="#" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 3 -->
+                <div class="project-card fade-in" data-category="app">
+                    <div class="project-img">
+                        <img src="assets/click.png" alt="click.png">
+                        <div class="project-overlay">
+                            <button class="btn btn-sm btn-primary view-project" data-id="3">Ver Detalhes</button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Auto Click</h3>
+                        <p>Interface de auto click para jogos.</p>
+                        <div class="project-techs">
+                            <span>Python</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/isaacztw/AutoClicker" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> Código</a>
+                            <a href="#" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 4 -->
+                <div class="project-card fade-in" data-category="design">
+                    <div class="project-img">
+                        <img src="assets/breve.webp" alt="breve.webp">
+                        <div class="project-overlay">
+                            <button class="btn btn-sm btn-primary view-project" data-id="4">Ver Detalhes</button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Landing Page em breve...</h3>
+                        <p>Página de alta conversão para negócios locais com design responsivo e acessível.</p>
+                        <div class="project-techs">
+                            <span>em breve...</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> Código</a>
+                            <a href="#" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal do Projeto -->
+        <div id="project-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <img id="modal-img" src="" alt="Imagem do Projeto" class="modal-img">
+                <h3 id="modal-title">Título</h3>
+                <p id="modal-desc">Descrição completa do projeto vai aqui.</p>
+                <div id="modal-techs" class="project-techs"></div>
+            </div>
+        </div>
+
+        <!-- 5. Linha do Tempo / Trajetória -->
+        <section id="trajetoria" class="timeline-section section">
+            <h2 class="section-title fade-in">Minha Trajetória</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2024 - O Início</h3>
+                        <p>Primeiro contato com tecnologia e programação. A vontade de aprender cresceu e me tornei obcecado por isso.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2024 - Primeiros Projetos</h3>
+                        <p>Desenvolvimento de páginas simples usando apenas HTML, Python e CSS.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2025 - Especialização Web</h3>
+                        <p>Comecei a fazer curso técnico em ADS (Analise e Desenvolvimento de Sistemas), aprofundando meus conhecimentos em programação e desenvolvimento web.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2026 - Projetos Profissionais</h3>
+                        <p>Construção de portfólio, projetos acadêmicos de destaque e busca pela primeira oportunidade formal no mercado tech.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Futuro</h3>
+                        <p>Atuar como desenvolvedor sênior, contribuir ativamente com open-source e criar soluções escaláveis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Diferenciais -->
+        <section id="diferenciais" class="differentials section">
+            <h2 class="section-title fade-in">Meus Diferenciais</h2>
+            <div class="diff-grid">
+                <div class="diff-card fade-in">
+                    <i class="fa-solid fa-lightbulb diff-icon"></i>
+                    <h3>Criatividade</h3>
+                    <p>Soluções originais e design fora da caixa para problemas complexos.</p>
+                </div>
+                <div class="diff-card fade-in delay-1">
+                    <i class="fa-solid fa-boxes-stacked diff-icon"></i>
+                    <h3>Organização</h3>
+                    <p>Código limpo, estruturado e versionamento eficiente.</p>
+                </div>
+                <div class="diff-card fade-in delay-2">
+                    <i class="fa-solid fa-brain diff-icon"></i>
+                    <h3>Fácil Aprendizado</h3>
+                    <p>Adaptação rápida a novas linguagens, ferramentas e ambientes.</p>
+                </div>
+                <div class="diff-card fade-in">
+                    <i class="fa-solid fa-users diff-icon"></i>
+                    <h3>Trabalho em Equipe</h3>
+                    <p>Comunicação assertiva e colaboração constante em projetos ágeis.</p>
+                </div>
+                <div class="diff-card fade-in delay-1">
+                    <i class="fa-solid fa-wrench diff-icon"></i>
+                    <h3>Resolução de Problemas</h3>
+                    <p>Foco na causa raiz para resolver bugs de forma inteligente e definitiva.</p>
+                </div>
+                <div class="diff-card fade-in delay-2">
+                    <i class="fa-solid fa-comments diff-icon"></i>
+                    <h3>Comunicação</h3>
+                    <p>Capacidade de traduzir termos técnicos para uma linguagem clara a todos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Contato -->
+        <section id="contato" class="contact section">
+            <h2 class="section-title fade-in">Vamos Conversar?</h2>
+            <div class="contact-container fade-in">
+                <div class="contact-info">
+                    <h3>Entre em Contato</h3>
+                    <p>Sinta-se à vontade para me mandar uma mensagem para conversarmos sobre projetos, oportunidades ou apenas para trocar ideias!</p>
+                    
+                    <div class="contact-links">
+                        <a href="mailto:isaacrezendepereira@gmail.com" class="contact-link" target="_blank">
+                            <i class="fa-solid fa-envelope"></i> isaacrezendepereira@gmail.com
+                        </a>
+                        <a href="https://linkedin.com/in/isaac-rezende-2a16aa40a" class="contact-link" target="_blank">
+                            <i class="fa-brands fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="https://github.com/isaacztw" class="contact-link" target="_blank">
+                            <i class="fa-brands fa-github"></i> GitHub
+                        </a>
+                        <a href="https://instagram.com/isaacztw" class="contact-link" target="_blank">
+                            <i class="fa-brands fa-instagram"></i> Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Seu Nome" required>
+                        <i class="fa-solid fa-user input-icon"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Seu E-mail" required>
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="subject" name="subject" placeholder="Assunto" required>
+                        <i class="fa-solid fa-heading input-icon"></i>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="5" placeholder="Sua Mensagem" required></textarea>
+                        <i class="fa-solid fa-comment-dots input-icon"></i>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Enviar Mensagem <i class="fa-solid fa-paper-plane"></i></button>
+                    <div id="form-status" class="form-status"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Rodapé -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2 class="footer-logo">Isaac Rezende</h2>
+            <p class="footer-tagline">Desenvolvendo experiências digitais profissionais.</p>
+            <div class="footer-nav">
+                <a href="#home">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#contato">Contato</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year"></span> Isaacztw. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <a href="#home" id="back-to-top" class="back-to-top" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
