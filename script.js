@@ -429,7 +429,8 @@ const skillsData = [
     { name: "Git / GitHub", icon: "fa-brands fa-github", color: "#F05032", glow: "rgba(240, 80, 50, 0.25)" },
     { name: "Figma", icon: "fa-brands fa-figma", color: "#A259FF", glow: "rgba(162, 89, 255, 0.25)" },
     { name: "Insomnia", icon: "fa-solid fa-bolt", color: "#5849BE", glow: "rgba(88, 73, 190, 0.25)" },
-    { name: "UI/UX Design", icon: "fa-solid fa-pen-nib", color: "#FF007F", glow: "rgba(255, 0, 127, 0.25)" }
+    { name: "UI/UX Design", icon: "fa-solid fa-pen-nib", color: "#FF007F", glow: "rgba(255, 0, 127, 0.25)" },
+    { name: "React", icon: "fa-brands fa-react", color: "#61DAFB", glow: "rgba(97, 218, 251, 0.25)" }
 ];
 
 function renderSkills() {
@@ -511,6 +512,7 @@ function fetchQuote() {
                 // 2. Encadeia outra Promise realizando o Fetch na API MyMemory para traduzir de Inglês (en) para Português (pt)
                 return fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(adviceEn)}&langpair=en|pt`);
             }
+            
             throw new Error('Formato de dados inválido.');
         })
         .then(response => {
